@@ -20,6 +20,7 @@ abstract class FogRendererMixin {
             DeltaTracker deltaTracker,
             float darkenWorldAmount,
             ClientLevel level,
+            boolean shouldCreateBossFog,
             CallbackInfoReturnable<FogData> callback
     ) {
         if (!VoxySeeUClient.shouldDisableVanillaFog(camera)) {

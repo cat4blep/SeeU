@@ -4,7 +4,7 @@ Discuss SeeU on [Discord](https://discord.gg/fQqJsPmQrP).
 
 ## SeeU
 
-The `26.3` branch contains the Fabric, NeoForge, and Paper builds for Minecraft `26.3`. Build all platforms together with `./gradlew build`.
+The `multiloader-26.4` branch contains separate Fabric, NeoForge, and Paper builds for Minecraft `26.4` and `26.4.1`.
 
 SeeU renders players beyond vanilla's entity-tracking range. A `Paper`, `Fabric`, or `NeoForge` server sends player snapshots to a `Fabric` or `NeoForge` client. After vanilla stops rendering a player, the client replaces that entity with a remote-player proxy that retains:
 
@@ -18,9 +18,9 @@ SeeU provides an addon bus on Fabric and NeoForge. Addons negotiate their own pr
 
 ## Requirements
 
-- Minecraft `26.3`
+- Minecraft `26.4` or `26.4.1`
 - Java `25`
-- `Fabric` or `NeoForge` client
+- Fabric Loader 0.20.1 with Fabric API 0.169.4 (26.4) or 0.170.1 (26.4.1), or NeoForge 26.4.0.34-beta (26.4) or 26.4.1.7-beta (26.4.1)
 - `Paper` plugin, Fabric server mod, or NeoForge server mod
 
 Install the matching client and server JARs from the same SeeU release. Join the server, then move beyond vanilla's player-rendering range. `Voxy` and `Distant Horizons` are optional terrain mods; SeeU renders the player proxies.
@@ -42,7 +42,7 @@ The settings key is unbound by default. Assign it under **Options > Controls > K
 - allow or block sharing your proxy
 - limit how far other players can receive your proxy
 
-With Sodium 0.9.2 or newer for this Minecraft version, these settings also appear on the **SeeU > Distant players** page in **Options > Video Settings**. Apply saves the changes; Undo or Escape discards them. Sodium is optional. The integration uses its [Config API](https://github.com/CaffeineMC/sodium/wiki/CaffeineMC-Maven-%26-Config-API).
+With Sodium 0.9.4 for Minecraft 26.4, these settings also appear on the **SeeU > Distant players** page in **Options > Video Settings**. Apply saves the changes. Undo or Escape discards them. Sodium is optional. The integration uses its [Config API](https://github.com/CaffeineMC/sodium/wiki/CaffeineMC-Maven-%26-Config-API).
 
 The client sends changes to the server without a reconnect.
 
@@ -64,15 +64,18 @@ When using Sodium's search, clear the search before reducing the maximum render 
 
 ## Build
 
+Run Gradle with JDK 25. Choose the command for your Minecraft version.
+
 ```powershell
-./gradlew build
+./gradlew build                            # 26.4.1
+./gradlew "-Pminecraft_version=26.4" build # 26.4
 ```
 
 Gradle writes the JARs to:
 
-- `fabric/build/libs/seeu-fabric-<version>.jar`
-- `neoforge/build/libs/seeu-neoforge-<version>.jar`
-- `paper/build/libs/seeu-paper-<version>.jar`
+- `fabric/build/libs/seeu-fabric-<minecraft-version>-<version>.jar`
+- `neoforge/build/libs/seeu-neoforge-<minecraft-version>-<version>.jar`
+- `paper/build/libs/seeu-paper-<minecraft-version>-<version>.jar`
 - `addon-api/build/libs/seeu-addon-api-<minecraft-version>-<version>.jar`
 
 ## License

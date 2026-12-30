@@ -4,7 +4,7 @@ plugins {
 }
 
 base {
-    archivesName = "seeu-fabric"
+    archivesName = "seeu-fabric-${project.minecraft_version}"
 }
 
 repositories {
@@ -68,7 +68,7 @@ dependencies {
     clientImplementation "net.fabricmc.fabric-api:fabric-rendering-v1:${project.fabric_rendering_api_version}"
     clientCompileOnly "net.caffeinemc:sodium-fabric-api:${project.sodium_version}"
     clientCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
-    compileOnly "maven.modrinth:vanish:1.6.16+26.3"
+    compileOnly "maven.modrinth:vanish:${project.vanish_version}"
 
     implementation project(":common")
     clientImplementation project(":common")
@@ -80,6 +80,8 @@ processResources {
     def modVersion = project.version
     def minecraftVersion = project.minecraft_version
     def loaderVersion = project.loader_version
+    def fabricApiVersion = project.fabric_api_version
+    inputs.property "fabric_api_version", fabricApiVersion
     inputs.property "version", modVersion
     inputs.property "minecraft_version", minecraftVersion
     inputs.property "loader_version", loaderVersion
@@ -87,6 +89,7 @@ processResources {
     filesMatching("fabric.mod.json") {
         expand(
                 version: modVersion,
+                fabric_api_version: fabricApiVersion,
                 minecraft_version: minecraftVersion,
                 loader_version: loaderVersion
         )

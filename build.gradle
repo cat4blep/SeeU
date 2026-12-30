@@ -1,4 +1,13 @@
+def gameVersions = new Properties()
+def gameVersion = providers.gradleProperty("minecraft_version").get()
+if (!(gameVersion in ["26.4", "26.4.1"])) {
+    throw new GradleException("Unsupported Minecraft version: ${gameVersion}")
+}
+file("gradle/${gameVersion}.properties").withInputStream { gameVersions.load(it) }
+
 allprojects {
+    gameVersions.each { key, value -> extensions.extraProperties.set(key, value) }
+
     group = project.maven_group
     version = project.mod_version
 

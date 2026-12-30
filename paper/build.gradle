@@ -5,7 +5,7 @@ plugins {
 }
 
 base {
-    archivesName = "seeu-paper"
+    archivesName = "seeu-paper-${project.minecraft_version}"
 }
 
 version = project.plugin_version

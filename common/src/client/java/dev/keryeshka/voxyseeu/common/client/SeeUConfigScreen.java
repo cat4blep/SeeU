@@ -133,10 +133,10 @@ public final class SeeUConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
         extractTransparentBackground(guiGraphics);
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.centeredText(this.font, this.title, this.width / 2, 15, 0xFFFFFF);
+        super.extractRenderState(guiGraphics);
+        guiGraphics.centeredText(this.font, this.title, this.width / 2, 15, 0xFFFFFFFF);
     }
 
     private void refreshButtons() {
@@ -204,14 +204,14 @@ public final class SeeUConfigScreen extends Screen {
 
         private int currentValue() {
             int rawValue = minimum + Mth.floor(this.value * (maximum - minimum));
-            return Mth.clamp(rawValue, minimum, maximum);
+            return Math.clamp(rawValue, minimum, maximum);
         }
 
         private double toSliderValue(int value) {
             if (maximum <= minimum) {
                 return 0.0D;
             }
-            return Mth.clamp((double) (value - minimum) / (double) (maximum - minimum), 0.0D, 1.0D);
+            return Math.clamp((double) (value - minimum) / (double) (maximum - minimum), 0.0D, 1.0D);
         }
     }
 }

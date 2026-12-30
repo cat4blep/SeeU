@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.8
+
+- Port Fabric, NeoForge, and Paper to Minecraft 26.4 and 26.4.1.
+
 ## 0.9.7
 
 - Prevent duplicate player models during the handoff between normal rendering and SeeU proxies.

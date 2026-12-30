@@ -147,7 +147,7 @@ public final class VoxySeeUClient implements ClientModInitializer {
     }
 
     public static boolean shouldDisableVanillaFog(Camera camera) {
-        if (!config.enabled || !config.disableVanillaFog || camera.getFluidInCamera() != FogType.NONE) {
+        if (!config.enabled || !config.disableVanillaFog || camera.getFogType() != FogType.NONE) {
             return false;
         }
         Entity entity = camera.entity();

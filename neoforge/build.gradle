@@ -1,11 +1,11 @@
 plugins {
     id "java-library"
     id "maven-publish"
-    id "net.neoforged.moddev" version "2.0.148"
+    id "net.neoforged.moddev" version "2.0.152"
 }
 
 base {
-    archivesName = "seeu-neoforge"
+    archivesName = "seeu-neoforge-${project.minecraft_version}"
 }
 
 sourceSets.main.java.srcDir(project(":common").file("src/client/java"))
@@ -69,10 +69,10 @@ dependencies {
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
     var replaceProperties = [
             minecraft_version      : project.minecraft_version,
-            minecraft_version_range: project.minecraft_version_range,
+            minecraft_version_range: "[${project.minecraft_version}]",
             loader_version_range   : project.loader_version_range,
             neo_version            : project.neo_version,
-            neo_version_range      : project.neo_version_range,
+            neo_version_range      : "[${project.neo_version},)",
             mod_id                 : "seeu",
             mod_name               : "SeeU",
             mod_license            : "LicenseRef-SeeU-Restricted-1.0",
